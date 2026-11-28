@@ -69,8 +69,8 @@ export const en: Site = {
   },
   home: {
     eyebrow: "Risk · Compliance · Audit",
-    title: "Risk, compliance and audit in one platform.",
-    lead: "GRC360 brings risk registers, controls, policies, audits and regulatory obligations into one place. It runs in Azerbaijani and English, and your data never leaves your infrastructure.",
+    title: "Risk, compliance and audit on your own servers.",
+    lead: "Risk registers scored on your own matrix, exception approvals with SLAs, ISO 27001 and local-law compliance, policy attestation and a full audit trail. Installed in your infrastructure, in Azerbaijani and English.",
     primary: "Book a demo",
     secondary: "Explore the platform",
     proof: ["On-premises", "Azerbaijani and English", "MFA and SSO", "Many organisations in one system"],
@@ -647,6 +647,13 @@ export const en: Site = {
   },
   docs: docsEn,
   home2: {
+    facts: [
+      ["Deployment", "On your servers, or hosted"],
+      ["Languages", "Azerbaijani and English"],
+      ["Sign-in", "MFA, OIDC / SAML single sign-on, LDAP"],
+      ["Organisations", "Several in one installation, kept apart in the database"],
+    ],
+    filmLink: "Watch the 40-second film",
     modulesEyebrow: "Inside GRC360",
     modulesTitle: "Eight modules, one set of records.",
     modulesLead: "Each module has its own page with the details. Pick the one your team works in.",

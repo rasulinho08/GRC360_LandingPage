@@ -1,29 +1,25 @@
 import type { Site } from "@/site/types";
 import { Btn, Container } from "./primitives";
-import { Reveal } from "./Reveal";
 
-/** Closing statement with one primary and one secondary action (Strativu ClosingCTA). */
+/** Closing call to action: the ask on the left, the two ways forward on the right. */
 export function ClosingCTA({ t }: { t: Site }) {
   return (
-    <section className="relative isolate overflow-hidden border-t border-line bg-ground-2 py-24 md:py-32">
+    <section className="border-t border-line bg-ground-2 py-16 md:py-20">
       <Container>
-        <Reveal>
-          <div className="mx-auto max-w-[860px] text-center">
-            <p className="chapter">
-              <b>GRC360</b> · {t.cta.eyebrow}
-            </p>
-            <h2 className="t-h1 mt-6">{t.cta.title}</h2>
-            <p className="mx-auto mt-6 max-w-[60ch] text-[17px] leading-[1.65] text-ink-2">{t.cta.lead}</p>
-            <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
-              <Btn href={`${t.prefix}/contact/`} size="lg" arrow>
-                {t.cta.primary}
-              </Btn>
-              <Btn href={`${t.prefix}/platform/`} size="lg" variant="secondary">
-                {t.cta.secondary}
-              </Btn>
-            </div>
+        <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
+          <div className="lg:col-span-8">
+            <h2 className="t-h2 max-w-[22ch]">{t.cta.title}</h2>
+            <p className="mt-4 max-w-[60ch] text-[17px] leading-[1.65] text-ink-2">{t.cta.lead}</p>
           </div>
-        </Reveal>
+          <div className="flex flex-wrap gap-3 lg:col-span-4 lg:justify-end">
+            <Btn href={`${t.prefix}/contact/`} size="lg">
+              {t.cta.primary}
+            </Btn>
+            <Btn href={`${t.prefix}/platform/`} size="lg" variant="secondary">
+              {t.cta.secondary}
+            </Btn>
+          </div>
+        </div>
       </Container>
     </section>
   );

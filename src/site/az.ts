@@ -69,8 +69,8 @@ export const az: Site = {
   },
   home: {
     eyebrow: "Risk · Uyğunluq · Audit",
-    title: "Risk, uyğunluq və audit bir platformada.",
-    lead: "GRC360 risk reyestrlərini, nəzarətləri, siyasətləri, auditləri və tənzimləyici öhdəlikləri bir yerə yığır. Azərbaycan dilində işləyir və məlumatlarınız sizin infrastrukturunuzdan çıxmır.",
+    title: "Risk, uyğunluq və audit öz serverlərinizdə.",
+    lead: "Öz matrisinizlə qiymətləndirilən risk reyestrləri, SLA-lı istisna təsdiqləri, ISO 27001 və yerli qanunlara uyğunluq, siyasətlərlə tanışlıq və tam audit izi. Sizin infrastrukturunuzda, Azərbaycan və ingilis dilində.",
     primary: "Demo sifariş edin",
     secondary: "Platformaya baxın",
     proof: ["Öz serverinizdə (on-prem)", "Azərbaycan və ingilis dilində", "MFA və SSO", "Bir neçə təşkilat bir sistemdə"],
@@ -647,6 +647,13 @@ export const az: Site = {
   },
   docs: docsAz,
   home2: {
+    facts: [
+      ["Quraşdırma", "Öz serverlərinizdə və ya buludda"],
+      ["Dillər", "Azərbaycan və ingilis"],
+      ["Giriş", "MFA, OIDC / SAML ilə vahid giriş, LDAP"],
+      ["Təşkilatlar", "Bir quraşdırmada bir neçə, verilənlər bazasında ayrı"],
+    ],
+    filmLink: "40 saniyəlik filmə baxın",
     modulesEyebrow: "GRC360-ın içində",
     modulesTitle: "Səkkiz modul, bir qeydlər bazası.",
     modulesLead: "Hər modulun detalları ilə öz səhifəsi var. Komandanızın işlədiyi modulu seçin.",

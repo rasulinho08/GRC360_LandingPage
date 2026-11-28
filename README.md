@@ -28,7 +28,7 @@ Hər səhifə iki dildədir: Azərbaycanca `/...`, ingiliscə `/en/...`.
 | `/guide/<səhifə>/` | Bələdçi səhifəsi |
 | `/contact/` | Demo sorğusu |
 
-Səhifə quruluşu vanta.com-dakı nümunələrə (mega menyu, məhsul hero-su, modul kartları, alternativ bölmələr, FAQ, son CTA), dizayn isə Strativu saytının dizayn sisteminə əsaslanır (`src/app/globals.css`: tokenlər, Geist + JetBrains Mono; `src/components/primitives.tsx`, `Reveal.tsx`, `SystemDiagram.tsx`, `ClosingCTA.tsx`, `Footer.tsx`). Footer Strativu saytının footer-i ilə eyni quruluşdadır.
+Səhifə quruluşu vanta.com-dakı nümunələrə (mega menyu, məhsul hero-su, modul kartları, alternativ bölmələr, FAQ, son CTA), dizayn isə Strativu saytının rəng tokenlərinə əsaslanır (`src/app/globals.css`; şrift IBM Plex Sans + IBM Plex Mono; `src/components/primitives.tsx`, `Reveal.tsx`, `SystemDiagram.tsx`, `ClosingCTA.tsx`, `Footer.tsx`). Footer Strativu saytının footer-i ilə eyni quruluşdadır.
 
 ## Mətnləri dəyişmək
 
@@ -43,7 +43,8 @@ Səhifə quruluşu vanta.com-dakı nümunələrə (mega menyu, məhsul hero-su, 
 
 - `src/components/Fragments.tsx` — GRC360 ekranlarının çəkilmiş fraqmentləri. Sahələr məhsulda var, adlar və rəqəmlər nümunədir.
 - `public/media/grc360-film.mp4` — GRC360 məhsul filmi (40 san, 1080p, səsli; Strativu komandasından). Səssiz başlayır, idarəetmə düymələri ilə səsi açmaq olar.
-- `scripts/record-demo/` — tətbiqin nümunə məlumatla ekran yazısını yenidən çəkmək üçün skript (hazırda saytda istifadə olunmur).
+- `public/screens/` — GRC360 tətbiqinin real ekran görüntüləri (nümunə məlumatla, açıq və tünd tema). Yenidən çəkmək üçün `scripts/record-demo/shots.js` (tətbiq 3100 portunda işləməlidir).
+- `scripts/record-demo/` — ekran yazısı və ekran görüntüləri üçün skriptlər; backend `fixtures*.js` ilə mock edilir.
 
 ## Yoxlama
 

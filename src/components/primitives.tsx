@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import type { CSSProperties, ReactNode } from "react";
-import { DotField } from "./DotField";
 
 /*
  * Layout and type primitives, ported from the Strativu website (components/site/primitives.tsx and
@@ -92,11 +91,11 @@ type BtnProps = {
 
 export function Btn({ href, children, variant = "primary", size = "md", className = "", arrow, type, disabled }: BtnProps) {
   const base =
-    "group inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand disabled:opacity-60 disabled:pointer-events-none";
-  const sizes = { sm: "h-10 px-4.5 text-[13.5px]", md: "h-11 px-5 text-[14.5px]", lg: "h-13 px-7 text-[15.5px]" };
+    "group inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand disabled:opacity-60 disabled:pointer-events-none";
+  const sizes = { sm: "h-9 px-4 text-[14px]", md: "h-10 px-5 text-[15px]", lg: "h-12 px-6 text-[16px]" };
   const variants = {
     primary: "btn-grad",
-    secondary: "glass-pill text-ink hover:bg-surface-2",
+    secondary: "border border-line-strong bg-surface text-ink hover:bg-surface-2",
     ghost: "text-ink-2 hover:text-ink hover:bg-surface-2",
     invert: "bg-white text-[#0a0e16] hover:bg-[#e9eef5]",
   };
@@ -194,7 +193,6 @@ export function PageHeader({
 }) {
   return (
     <header className="relative isolate overflow-hidden border-b border-line bg-surface pb-16 pt-32 md:pb-24 md:pt-44">
-      <DotField />
       <Container>
         <div className={aside ? "grid grid-cols-1 items-center gap-12 lg:grid-cols-12" : ""}>
           <div className={aside ? "lg:col-span-6" : "max-w-[860px] md:max-w-[66%]"}>

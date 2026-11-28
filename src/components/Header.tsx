@@ -44,7 +44,7 @@ export function Logo({ prefix, by }: { prefix: string; by?: string }) {
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src="/brand/grc360-mark.png" alt="" width={28} height={28} className="h-7 w-7" />
       <span className="text-[18px] font-semibold tracking-[-0.02em] text-ink">GRC360</span>
-      {by && <span className="hidden border-l border-line pl-2.5 font-mono text-[11px] text-ink-3 sm:inline">{by}</span>}
+      {by && <span className="hidden border-l border-line pl-2.5 text-[12.5px] text-ink-3 sm:inline">{by}</span>}
     </Link>
   );
 }
@@ -100,7 +100,7 @@ export function Header({ prefix, ui, modules, solutions, promo }: HeaderProps) {
 
   const isActive = (path: string) => pathname.startsWith(p(path));
   const linkCls = (active: boolean) =>
-    `rounded-full px-3.5 py-1.5 text-[14px] transition-colors duration-150 ${active ? "bg-surface-2 font-medium text-ink" : "text-ink-2 hover:text-ink"}`;
+    `rounded-md px-3 py-1.5 text-[15px] transition-colors duration-150 ${active ? "font-semibold text-ink" : "text-ink-2 hover:bg-surface-2 hover:text-ink"}`;
 
   const trigger = (key: Exclude<MenuKey, null>, label: string, active: boolean) => (
     <button
@@ -117,12 +117,13 @@ export function Header({ prefix, ui, modules, solutions, promo }: HeaderProps) {
   );
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 md:px-5 md:pt-4" onMouseLeave={() => setMenu(null)}>
-      <div ref={navRef} className="relative mx-auto max-w-[1200px]">
+    <header
+      className={`fixed inset-x-0 top-0 z-50 border-b transition-colors duration-200 ${scrolled || open || menu ? "border-line bg-surface" : "border-transparent bg-ground"}`}
+      onMouseLeave={() => setMenu(null)}
+    >
+      <div ref={navRef} className="relative mx-auto max-w-[1200px] px-5 md:px-8">
         <div
-          className={`flex h-14 items-center justify-between gap-6 rounded-full pl-5 pr-2 transition-[background-color,border-color,box-shadow] duration-300 ${
-            scrolled || open || menu ? "border border-line bg-surface/95 shadow-[var(--e2)] backdrop-blur-md" : "border border-transparent"
-          }`}
+          className="flex h-16 items-center justify-between gap-6"
         >
           <Logo prefix={prefix} by={ui.by} />
 
@@ -176,7 +177,7 @@ export function Header({ prefix, ui, modules, solutions, promo }: HeaderProps) {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -6 }}
               transition={{ duration: 0.16 }}
-              className="absolute inset-x-0 top-[calc(100%+10px)] hidden lg:block"
+              className="absolute inset-x-5 top-[calc(100%+1px)] hidden md:inset-x-8 lg:block"
             >
               <div className="card grid grid-cols-[1fr_300px] overflow-hidden !bg-surface shadow-[var(--e3)]">
                 <div className="p-6">
@@ -283,7 +284,7 @@ export function Header({ prefix, ui, modules, solutions, promo }: HeaderProps) {
 
 function LangSwitch({ pathname, locale, label }: { pathname: string; locale: "az" | "en"; label: string }) {
   return (
-    <div aria-label={label} className="flex rounded-full border border-line p-0.5">
+    <div aria-label={label} className="flex rounded-md border border-line p-0.5">
       {(["az", "en"] as const).map((l) => (
         // Plain links on purpose: each language has its own root layout, so switching is a full page load.
         <a
@@ -292,7 +293,7 @@ function LangSwitch({ pathname, locale, label }: { pathname: string; locale: "az
           hrefLang={l}
           lang={l}
           aria-current={l === locale ? "true" : undefined}
-          className={`rounded-full px-2.5 py-1 font-mono text-[11px] uppercase transition-colors ${
+          className={`rounded px-2.5 py-1 text-[12.5px] font-semibold uppercase transition-colors ${
             l === locale ? "bg-surface-2 text-ink" : "text-ink-3 hover:text-ink"
           }`}
         >

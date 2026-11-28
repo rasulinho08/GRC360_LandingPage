@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, Check, Mail, MapPin } from "lucide-react";
 import type { ModuleSlug, Site, SolutionSlug } from "@/site/types";
@@ -5,16 +6,35 @@ import { COMPANY } from "@/site/company";
 import { ClosingCTA } from "@/components/ClosingCTA";
 import { DemoForm } from "@/components/DemoForm";
 import { DemoVideo } from "@/components/DemoVideo";
-import { DotField } from "@/components/DotField";
 import { Faq } from "@/components/Faq";
-import { Fragment, FragmentStack } from "@/components/Fragments";
+import { Fragment } from "@/components/Fragments";
 import { ModuleIcon } from "@/components/icons";
-import { Reveal, ScrollLift, Stagger } from "@/components/Reveal";
+import { ModuleSwitcher } from "@/components/ModuleSwitcher";
+import { Screenshot, type ScreenName } from "@/components/Screenshot";
+import { Reveal } from "@/components/Reveal";
 import { SystemDiagram } from "@/components/SystemDiagram";
-import { Btn, Container, Eyebrow, PageHeader, Section, SectionHead, Strip, TextLink } from "@/components/primitives";
-import { BeforeAfter, FeatureCards, ModuleTile, NumberedCards, ShowcaseRow, SolutionTile } from "./blocks";
+import { Btn, Container, Eyebrow, PageHeader, Section, SectionHead, TextLink } from "@/components/primitives";
+import { BeforeAfter, FeatureCards, ModuleLinks, NumberedCards, ShowcaseRow } from "./blocks";
 
 /* ───────────────────────────── Home: five sections ───────────────────────────── */
+
+/** Which real screen shows each module; Operations has none yet and keeps its drawn fragment. */
+export const MODULE_SCREEN: Partial<Record<ModuleSlug, ScreenName>> = {
+  "risk-management": "risks",
+  approvals: "approvals",
+  compliance: "compliance",
+  controls: "controls",
+  policies: "policies",
+  "third-parties": "vendors",
+  "command-center": "command-center",
+};
+
+export function ModuleVisual({ t, slug, priority }: { t: Site; slug: ModuleSlug; priority?: boolean }) {
+  const m = t.modules.find((x) => x.slug === slug)!;
+  const screen = MODULE_SCREEN[slug];
+  if (screen) return <Screenshot name={screen} alt={`GRC360 · ${m.name}`} priority={priority} />;
+  return <Fragment v={m.heroVisual} f={t.fragments} />;
+}
 
 export function HomeView({ t }: { t: Site }) {
   const h = t.home;
@@ -22,99 +42,111 @@ export function HomeView({ t }: { t: Site }) {
   const p = (path: string) => `${t.prefix}${path}`;
   return (
     <>
-      {/* 1 · General info: what GRC360 is, in one screen, with the real application under it. */}
-      <section className="relative isolate overflow-hidden border-b border-line bg-ground pb-16 pt-32 md:pb-24 md:pt-40">
-        <DotField />
+      {/* 1 · General info: the claim on the left, the product film on the right, then the plain facts. */}
+      <section className="border-b border-line bg-ground pt-28 md:pt-36">
         <Container>
-          <Stagger className="mx-auto max-w-[880px] text-center">
-            <span className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1 text-[12.5px] font-medium text-ink-2">
-              <span className="h-1.5 w-1.5 rounded-full bg-ok" aria-hidden />
-              {h.eyebrow}
-            </span>
-            <h1 className="t-display mx-auto mt-7 max-w-[16ch] !text-[clamp(42px,6.4vw,84px)]">{h.title}</h1>
-            <p className="t-lead mx-auto mt-6 max-w-[60ch]">{h.lead}</p>
-            <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
-              <Btn href="#demo" size="lg" arrow>
-                {h.primary}
-              </Btn>
-              <Btn href={p("/platform/")} size="lg" variant="secondary">
-                {h.secondary}
-              </Btn>
+          <div className="grid grid-cols-1 items-center gap-12 pb-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14 lg:pb-20">
+            <div>
+              <h1 className="t-h1 max-w-[16ch]">{h.title}</h1>
+              <p className="mt-6 max-w-[54ch] text-[18px] leading-[1.65] text-ink-2">{h.lead}</p>
+              <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">
+                <Btn href="#demo" size="lg">
+                  {h.primary}
+                </Btn>
+                <Link href={p("/platform/")} className="inline-link inline-flex items-center gap-1.5 text-[16px] font-medium">
+                  {h.secondary} <ArrowRight className="h-4 w-4" />
+                </Link>
+              </div>
             </div>
-            <Strip items={h.proof} className="mt-8 justify-center" />
-          </Stagger>
-          <ScrollLift className="mx-auto mt-14 max-w-[1080px]">
-            <DemoVideo label={t.video.label} caption={t.video.caption} />
-          </ScrollLift>
+            <DemoVideo label={t.video.label} />
+          </div>
+          <dl className="grid grid-cols-1 border-t border-line sm:grid-cols-2 lg:grid-cols-4">
+            {h2.facts.map(([k, v], i) => (
+              <div key={k} className={`py-6 sm:pr-6 ${i > 0 ? "lg:border-l lg:border-line lg:pl-6" : ""}`}>
+                <dt className="text-[13px] font-semibold text-ink-3">{k}</dt>
+                <dd className="mt-1.5 text-[15.5px] font-medium leading-[1.45] text-ink">{v}</dd>
+              </div>
+            ))}
+          </dl>
         </Container>
       </section>
 
-      {/* 2 · The modules, each a link to its own page. */}
-      <Section tone="surface">
-        <SectionHead eyebrow={h2.modulesEyebrow} title={h2.modulesTitle} lead={h2.modulesLead} />
-        <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {t.modules.map((m, i) => (
-            <Reveal as="li" key={m.slug} delay={(i % 4) * 0.04}>
-              <ModuleTile m={m} t={t} preview={false} />
-            </Reveal>
-          ))}
-        </ul>
-        <div className="mt-8">
-          <TextLink href={p("/platform/")}>{t.ui.platformOverview}</TextLink>
-        </div>
-      </Section>
+      {/* 2 · The modules: pick one, see its real screen. */}
+      <section className="bg-ground-2 py-20 md:py-28">
+        <Container>
+          <div className="mb-12 max-w-[760px]">
+            <h2 className="t-h2">{h2.modulesTitle}</h2>
+            <p className="t-lead mt-4">{h2.modulesLead}</p>
+          </div>
+          <ModuleSwitcher
+            label={t.ui.modulesMenuTitle}
+            more={`${t.ui.learnMore}:`}
+            items={t.modules.map((m) => ({
+              slug: m.slug,
+              name: m.name,
+              title: m.title,
+              lead: m.lead,
+              points: m.highlights.map((x) => x.title),
+              href: p(`/platform/${m.slug}/`),
+              visual: <ModuleVisual t={t} slug={m.slug} />,
+            }))}
+          />
+        </Container>
+      </section>
 
-      {/* 3 · Why: the dark band. */}
+      {/* 3 · Why: the dark band, as a plain definition list. */}
       <Section tone="contrast">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <Eyebrow>{h2.whyEyebrow}</Eyebrow>
             <h2 className="t-h2">{h2.whyTitle}</h2>
             <p className="t-lead mt-5">{h2.whyLead}</p>
-            <div className="mt-8">
-              <Btn href={p("/security/")} variant="invert" arrow>
-                {h2.whyCta}
-              </Btn>
-            </div>
+            <Link href={p("/security/")} className="mt-8 inline-flex items-center gap-1.5 text-[16px] font-medium text-[#7fd6ff] underline decoration-[#7fd6ff]/40 underline-offset-4 hover:decoration-[#7fd6ff]">
+              {h2.whyCta} <ArrowRight className="h-4 w-4" />
+            </Link>
           </div>
-          <dl className="grid grid-cols-1 gap-px overflow-hidden rounded-[var(--r-lg)] border border-[var(--band-line)] bg-[var(--band-line)] sm:grid-cols-2 lg:col-span-7">
+          <dl className="divide-y divide-[var(--band-line)] border-y border-[var(--band-line)] lg:col-span-7">
             {h2.why.map((it) => (
-              <div key={it.title} className="bg-[var(--band)] p-7">
-                <dt className="text-[18px] font-medium">{it.title}</dt>
-                <dd className="mt-2 text-[15px] leading-[1.6] text-[var(--band-ink-2)]">{it.text}</dd>
+              <div key={it.title} className="grid grid-cols-1 gap-1 py-5 sm:grid-cols-[200px_1fr] sm:gap-6">
+                <dt className="text-[16px] font-semibold">{it.title}</dt>
+                <dd className="text-[15.5px] leading-[1.6]">{it.text}</dd>
               </div>
             ))}
           </dl>
         </div>
       </Section>
 
-      {/* 4 · Sectors and documentation: the tinted section. */}
-      <section className="tint-band py-6 md:py-8">
-        <div className="band-inner py-16 md:py-24">
+      {/* 4 · Sectors, as a list, and the way into the guide. */}
+      <section className="py-20 md:py-28">
         <Container>
-          <SectionHead
-            eyebrow={h2.sectorsEyebrow}
-            title={h2.sectorsTitle}
-            lead={h2.sectorsLead}
-            action={
-              <Btn href={p("/guide/")} variant="secondary" arrow>
-                {h2.docsCta}
-              </Btn>
-            }
-          />
-          <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-4">
-            {t.solutions.map((s, i) => (
-              <Reveal key={s.slug} delay={i * 0.04}>
-                <SolutionTile s={s} t={t} />
-              </Reveal>
-            ))}
+          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
+            <div className="lg:col-span-4">
+              <h2 className="t-h2">{h2.sectorsTitle}</h2>
+              <p className="t-lead mt-4">{h2.sectorsLead}</p>
+              <div className="mt-8">
+                <Btn href={p("/guide/")} variant="secondary">
+                  {h2.docsCta}
+                </Btn>
+              </div>
+            </div>
+            <ul className="divide-y divide-line border-y border-line lg:col-span-8">
+              {t.solutions.map((s) => (
+                <li key={s.slug}>
+                  <Link href={p(`/solutions/${s.slug}/`)} className="group grid grid-cols-[1fr_auto] items-center gap-6 py-6">
+                    <span>
+                      <span className="block text-[19px] font-semibold text-ink group-hover:text-brand-ink group-hover:underline group-hover:underline-offset-4">{s.name}</span>
+                      <span className="mt-1 block text-[15.5px] leading-[1.55] text-ink-2">{s.lead}</span>
+                    </span>
+                    <ArrowRight className="h-5 w-5 text-ink-3 transition-transform group-hover:translate-x-1 group-hover:text-brand" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
         </Container>
-        </div>
       </section>
 
       {/* 5 · Request a demo, right here. */}
-      <section id="demo" className="scroll-mt-24 border-t border-line bg-ground py-20 md:py-28">
+      <section id="demo" className="scroll-mt-24 border-t border-line bg-ground-2 py-20 md:py-28">
         <Container>
           <DemoBlock t={t} eyebrow={h2.demoEyebrow} title={h2.demoTitle} lead={h2.demoLead} />
         </Container>
@@ -214,13 +246,19 @@ export function PlatformView({ t }: { t: Site }) {
 
       <Section tone="surface" id="modules">
         <SectionHead eyebrow={t.ui.allModules} title={pl.modulesTitle} />
-        <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {t.modules.map((m, i) => (
-            <Reveal as="li" key={m.slug} delay={(i % 4) * 0.05}>
-              <ModuleTile m={m} t={t} />
-            </Reveal>
-          ))}
-        </ul>
+        <ModuleSwitcher
+          label={t.ui.modulesMenuTitle}
+          more={`${t.ui.learnMore}:`}
+          items={t.modules.map((m) => ({
+            slug: m.slug,
+            name: m.name,
+            title: m.title,
+            lead: m.lead,
+            points: m.highlights.map((x) => x.title),
+            href: `${t.prefix}/platform/${m.slug}/`,
+            visual: <ModuleVisual t={t} slug={m.slug} />,
+          }))}
+        />
       </Section>
 
       <Section>
@@ -249,7 +287,6 @@ export function PlatformView({ t }: { t: Site }) {
 export function ModuleView({ t, slug }: { t: Site; slug: ModuleSlug }) {
   const m = t.modules.find((x) => x.slug === slug);
   if (!m) notFound();
-  const float = m.showcases.find((s) => s.visual !== m.heroVisual)?.visual;
   return (
     <>
       <PageHeader
@@ -257,9 +294,7 @@ export function ModuleView({ t, slug }: { t: Site; slug: ModuleSlug }) {
         title={m.title}
         lead={m.lead}
         aside={
-          <ScrollLift className="tint-panel rounded-[22px] p-5 pb-14 md:p-10 md:pb-16">
-            <FragmentStack main={m.heroVisual} float={float} f={t.fragments} />
-          </ScrollLift>
+          <ModuleVisual t={t} slug={m.slug} priority />
         }
       >
         <Btn href={`${t.prefix}/contact/`} arrow>
@@ -299,17 +334,12 @@ export function ModuleView({ t, slug }: { t: Site; slug: ModuleSlug }) {
       )}
 
       <Section>
-        <SectionHead title={t.ui.relatedTitle} />
-        <ul className="grid grid-cols-1 gap-4 md:grid-cols-3">
-          {m.related.map((r, i) => {
-            const rm = t.modules.find((x) => x.slug === r)!;
-            return (
-              <Reveal as="li" key={r} delay={i * 0.05}>
-                <ModuleTile m={rm} t={t} preview={false} />
-              </Reveal>
-            );
-          })}
-        </ul>
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
+          <h2 className="t-h3 lg:col-span-4">{t.ui.relatedTitle}</h2>
+          <div className="lg:col-span-8">
+            <ModuleLinks slugs={m.related} t={t} />
+          </div>
+        </div>
       </Section>
 
       <ClosingCTA t={t} />
@@ -329,9 +359,7 @@ export function SolutionView({ t, slug }: { t: Site; slug: SolutionSlug }) {
         title={s.title}
         lead={s.lead}
         aside={
-          <ScrollLift className="tint-panel rounded-[22px] p-5 md:p-10">
-            <Fragment v={s.heroVisual} f={t.fragments} />
-          </ScrollLift>
+          <Fragment v={s.heroVisual} f={t.fragments} />
         }
       >
         <Btn href={`${t.prefix}/contact/`} arrow>
@@ -429,9 +457,7 @@ export function SecurityView({ t }: { t: Site }) {
             <p className="mt-4 text-[16px] leading-[1.7] text-ink-2">{t.modules.find((m) => m.slug === "approvals")!.showcases[2].text}</p>
           </div>
           <Reveal className="lg:col-span-7">
-            <div className="tint-panel rounded-[20px] p-5 md:p-10">
-              <Fragment v="auditLog" f={t.fragments} />
-            </div>
+            <Fragment v="auditLog" f={t.fragments} />
           </Reveal>
         </div>
       </Section>
@@ -482,7 +508,7 @@ export function CompanyView({ t }: { t: Site }) {
 
       <Section>
         <SectionHead title={c.principlesTitle} />
-        <NumberedCards items={c.principles} />
+        <FeatureCards items={c.principles} />
       </Section>
 
       <Section tone="surface">
@@ -507,7 +533,6 @@ export function ContactView({ t }: { t: Site }) {
   const c = t.contact;
   return (
     <section className="relative isolate overflow-hidden pb-24 pt-32 md:pb-32 md:pt-40">
-      <DotField className="!h-[520px]" />
       <Container>
         <DemoBlock t={t} eyebrow={c.eyebrow} title={c.title} lead={c.lead} h1 />
       </Container>

@@ -77,24 +77,40 @@ export function NumberedCards({ items, cols = 3 }: { items: Item[]; cols?: 3 | 5
   );
 }
 
-/** Plain feature cards: title + text, optional check. */
-export function FeatureCards({ items, cols = 3, check = false }: { items: Item[]; cols?: 2 | 3; check?: boolean }) {
+/** A definition list in columns with hairlines between rows: title on top, text under it. */
+export function FeatureCards({ items, cols = 3 }: { items: Item[]; cols?: 2 | 3; check?: boolean }) {
   return (
-    <div className={`grid grid-cols-1 gap-4 ${cols === 2 ? "md:grid-cols-2" : "md:grid-cols-2 lg:grid-cols-3"}`}>
-      {items.map((it, i) => (
-        <Reveal key={it.title} delay={i * 0.05}>
-          <div className="card h-full p-7">
-            {check && (
-              <span className="mb-5 flex h-8 w-8 items-center justify-center rounded-full bg-brand-soft text-brand-ink">
-                <Check className="h-4 w-4" strokeWidth={2} />
-              </span>
-            )}
-            <h3 className="text-[18px] font-medium tracking-[-0.01em] text-ink">{it.title}</h3>
-            <p className="mt-2.5 text-[15px] leading-[1.6] text-ink-2">{it.text}</p>
-          </div>
-        </Reveal>
+    <dl className={`grid grid-cols-1 gap-x-10 border-t border-line ${cols === 2 ? "md:grid-cols-2" : "md:grid-cols-2 lg:grid-cols-3"}`}>
+      {items.map((it) => (
+        <div key={it.title} className="border-b border-line py-6">
+          <dt className="text-[17px] font-semibold text-ink">{it.title}</dt>
+          <dd className="mt-2 text-[15.5px] leading-[1.6] text-ink-2">{it.text}</dd>
+        </div>
       ))}
-    </div>
+    </dl>
+  );
+}
+
+/** Plain list of links to other modules. */
+export function ModuleLinks({ slugs, t }: { slugs: ModulePage["slug"][]; t: Site }) {
+  return (
+    <ul className="divide-y divide-line border-y border-line">
+      {slugs.map((slug) => {
+        const m = t.modules.find((x) => x.slug === slug)!;
+        return (
+          <li key={slug}>
+            <Link href={`${t.prefix}/platform/${slug}/`} className="group grid grid-cols-[auto_1fr_auto] items-center gap-4 py-5">
+              <ModuleIcon slug={slug} className="h-5 w-5 text-ink-3 group-hover:text-brand" />
+              <span>
+                <span className="block text-[17px] font-semibold text-ink group-hover:text-brand-ink group-hover:underline group-hover:underline-offset-4">{m.name}</span>
+                <span className="mt-0.5 block text-[15px] text-ink-2">{m.short}</span>
+              </span>
+              <ArrowUpRight className="h-5 w-5 text-ink-3 group-hover:text-brand" strokeWidth={1.75} />
+            </Link>
+          </li>
+        );
+      })}
+    </ul>
   );
 }
 
@@ -117,9 +133,7 @@ export function ShowcaseRow({ s, t, flip, tone }: { s: Showcase; t: Site; flip?:
           </ul>
         </Reveal>
         <Reveal className={`lg:col-span-7 ${flip ? "lg:order-1" : ""}`} delay={0.1}>
-          <div className="tint-panel rounded-[20px] p-5 md:p-10">
-            <Fragment v={s.visual} f={t.fragments} />
-          </div>
+          <Fragment v={s.visual} f={t.fragments} />
         </Reveal>
       </div>
     </Section>

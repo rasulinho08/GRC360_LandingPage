@@ -24,7 +24,7 @@ export function ThemeToggle({ label }: { label: string }) {
       onClick={toggle}
       aria-label={label}
       title={label}
-      className="relative inline-flex h-9 w-9 items-center justify-center rounded-full border border-line text-ink-2 transition-colors hover:border-line-strong hover:bg-surface-2 hover:text-ink"
+      className="relative inline-flex h-9 w-9 items-center justify-center rounded-md border border-line text-ink-2 transition-colors hover:border-line-strong hover:bg-surface-2 hover:text-ink"
     >
       <Sun className="h-[17px] w-[17px] transition-all dark:-rotate-90 dark:scale-0" strokeWidth={1.75} />
       <Moon className="absolute h-[17px] w-[17px] rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" strokeWidth={1.75} />

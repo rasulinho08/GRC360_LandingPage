@@ -98,10 +98,10 @@
   --ring: rgba(21, 87, 240, 0.40);
   --shadow: var(--e2);
 
-  --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-display: var(--font-sans);
   --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
-  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 
   --ease: cubic-bezier(0.22, 0.61, 0.24, 1);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
@@ -580,11 +580,8 @@
 .contrast-band > .band-inner {
   position: relative;
   overflow: hidden;
-  border-radius: 28px;
-  background:
-    radial-gradient(90% 70% at 85% 0%, rgba(34, 140, 255, 0.16), transparent 60%),
-    var(--band);
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 40px 80px -50px rgba(3, 20, 45, 0.55);
+  border-radius: 16px;
+  background: var(--band);
 }
 .contrast-band h2, .contrast-band h3, .contrast-band dt, .contrast-band .text-white, .contrast-band .text-ink { color: var(--band-ink); }
 .contrast-band p, .contrast-band dd, .contrast-band .t-lead, .contrast-band .text-ink-2 { color: var(--band-ink-2); }
@@ -593,7 +590,7 @@
 /* The same inset treatment for the light tinted section. */
 .tint-band { padding-left: 12px; padding-right: 12px; }
 @media (min-width: 768px) { .tint-band { padding-left: 20px; padding-right: 20px; } }
-.tint-band > .band-inner { border-radius: 28px; background: var(--panel); border: 1px solid var(--line); }
+.tint-band > .band-inner { border-radius: 16px; background: var(--panel); border: 1px solid var(--line); }
 
 /* Reading progress along the top edge. */
 .read-progress { position: fixed; inset: 0 0 auto 0; height: 2px; z-index: 60; transform-origin: 0 50%; background: var(--brand); pointer-events: none; }
@@ -610,3 +607,32 @@
   color: transparent;
   user-select: none;
 }
+
+/* ─────────── v3: plain, editorial, enterprise ─────────── */
+/*
+ * Rules from the "doesn't look generated" review: sentence-case labels in the body font (no mono
+ * caps), a moderate type scale, 8px buttons instead of pills, 10px cards, no fade-in on every block.
+ * Mono is kept for real data only (IDs, versions, timestamps).
+ */
+body { font-feature-settings: normal; letter-spacing: 0; }
+h1, h2, h3, h4 { letter-spacing: -0.015em; }
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--brand-ink);
+}
+.eyebrow::before { content: none; }
+.mono-label { font-family: var(--font-sans); font-size: 12.5px; font-weight: 600; letter-spacing: 0.01em; text-transform: none; color: var(--ink-3); }
+.t-display { font-size: clamp(38px, 5vw, 60px); line-height: 1.08; letter-spacing: -0.025em; font-weight: 600; }
+.t-h1 { font-size: clamp(34px, 4.2vw, 54px); line-height: 1.1; letter-spacing: -0.022em; font-weight: 600; }
+.t-h2 { font-size: clamp(28px, 3vw, 40px); line-height: 1.15; letter-spacing: -0.018em; font-weight: 600; }
+.t-h3 { font-size: clamp(20px, 2vw, 24px); line-height: 1.25; letter-spacing: -0.01em; }
+.t-lead { font-size: clamp(17px, 1.3vw, 19px); line-height: 1.6; letter-spacing: 0; }
+.card { border-radius: 10px; }
+.card-link:hover { transform: none; box-shadow: none; border-color: var(--brand); }
+.chapter { font-family: var(--font-sans); letter-spacing: 0; text-transform: none; font-size: 14px; }
+.shot { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--surface); box-shadow: 0 1px 2px rgba(10, 14, 22, 0.06), 0 12px 32px -18px rgba(10, 14, 22, 0.25); }
+.dark .shot { box-shadow: 0 12px 32px -18px rgba(0, 0, 0, 0.9); }

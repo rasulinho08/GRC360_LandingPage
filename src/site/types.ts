@@ -274,6 +274,8 @@ export type Site = {
   };
   /** The five sections of the home page. */
   home2: {
+    facts: [string, string][];
+    filmLink: string;
     modulesEyebrow: string;
     modulesTitle: string;
     modulesLead: string;
